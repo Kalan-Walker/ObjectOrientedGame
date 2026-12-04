@@ -41,7 +41,7 @@ class Player {
     if (position.x < radius) {
       position.x = radius;
     }
-    
+
     if (position.x > width - radius) {
       position.x = width - radius;
     }
@@ -53,7 +53,12 @@ class Player {
     if (position.y > height - radius) {
       position.y = height - radius;
     }
-    
-    
+  }
+  //Display spaceship (player model)
+  void display() {
+    triangle(
+      position.x, position.y-radius,
+      position.x-radius, position.y+radius,
+      position.x+radius, position.y+radius);
   }
 }
