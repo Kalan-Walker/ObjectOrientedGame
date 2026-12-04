@@ -21,20 +21,31 @@ class Asteroid {
       position = new PVector(0, random(height));
     }
 
-    //Move asteroids towards the center of the screen
+    //Move asteroids towards the center of the screen (target)
     PVector target = new PVector(width/2, height/2);
-
+    
+    //Starting velocity
     velocity = PVector.sub(target, position);
     velocity.normalize();
     velocity.mult(random(1, 3));
-
+    
+    //asteroid acceleration
     acceleration = new PVector(0, 0);
-
+    
+    //random asteroid size
     radius = random(15, 30);
   }
 
-  //Update asteroid movement
+  //Update asteroid
   void update() {
+    
+    //accelerate slightly toward the centre
+    
+    acceleration = PVector.sub(target, position);
+    
+    acceleration.normalize();
+    acceleration.mult(0.006);
+    
     velocity.add(acceleration);
     position.add(velocity);
   }
