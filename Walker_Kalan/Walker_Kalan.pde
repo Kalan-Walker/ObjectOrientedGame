@@ -18,6 +18,13 @@ int survivalTime = 30;
 int lastSpawnTime;
 int spawnInterval = 1000;
 
+//Keyboard control global variables 
+//(since both the main sketch and Player use them)
+boolean up = false;
+boolean down = false;
+boolean left = false;
+boolean right = false;
+
 //Background will be solid black in an effort to mimic the Asteroids arcade game
 void setup() {
   size(800, 600);
@@ -82,7 +89,7 @@ void playGame() {
   //Spawn asteroids
   if (millis() - lastSpawnTime >= spawnInterval) {
 
-    asteroids.add(new Asteroids());
+    asteroids.add(new Asteroid());
 
     lastSpawnTime = millis();
   }
@@ -90,7 +97,7 @@ void playGame() {
   //Update and display asteroids
   for (int i = asteroids.size()-1; i >= 0; i--) {
 
-    Asteroids a = asteroids.get(i);
+    Asteroid a = asteroids.get(i);
 
     a.update();
     a.display();
@@ -186,7 +193,7 @@ void endScreenText() {
   textSize(22);
 
   // Text call 2
-  if (gameState == GAME_OVER) {
+  if (gameState == GAMEOVER) {
     text("GAME OVER\n\nPRESS R TO TRY AGAIN",
       width/2, 250);
   }
@@ -227,4 +234,56 @@ void drawStickFigure(float x, float y) {
   //Legs
   line(x, y+45, x-12, y+65);
   line(x, y+45, x-12, y+65);
+}
+
+//Keyboard inputs
+void keyPressed() {
+  
+  if (key == 'w' || key == 'W' || keyCode == UP) {
+    up = true;
+  }
+  
+  if (key == 's' || key == 'S' || keyCode == DOWN) {
+    down = true;
+  }
+  
+  if (key == 'a' || key == 'A' || keyCode == LEFT) {
+    left = true;
+  }
+  
+  if (key == 'd' || key == 'D' || keyCode == RIGHT) {
+    right = true;
+  }
+  
+  //Start game condition
+  if (key == ' ' && gameState == START) {
+    startGame();
+  }
+  
+  //Game reset condition
+  if ((key == 'r' || key == 'R') &&
+  (gameState == GAMEOVER || gameState == VICTORY)) {
+    
+    startGame();
+  }
+}
+
+
+//Release keyboard input
+void keyReleased() {
+  if (key == 'w' || key == 'W' || keyCode == UP) {
+    up = false;
+  }
+  
+  if (key == 'd' || key == 'D' || keyCode == DOWN) {
+    down = false;
+  }
+  
+  if (key == 'a' || key == 'A' || keyCode == LEFT) {
+    left = false;
+  }
+  
+  if (key == 'd' || key == 'D' || keyCode == RIGHT) {
+    right = false;
+  }
 }
