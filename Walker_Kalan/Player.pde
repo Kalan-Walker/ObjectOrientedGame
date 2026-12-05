@@ -4,7 +4,7 @@ class Player {
   PVector velocity;
   PVector acceleration;
 
-  float radius = 10;
+  float radius = 15;
   float speed = 0.3;
 
   //Constructor
@@ -14,28 +14,35 @@ class Player {
     acceleration = new PVector(0, 0);
   }
 
-  //Update player movement (WASD/Arrow controls)
+  //Update player
   void update() {
     acceleration.set(0, 0);
-    if (keyPressed) {
-      if (key == 'w' || keyCode == UP) {
-        acceleration.y = -speed;
-      }
-      if (key == 's' || keyCode == DOWN) {
-        acceleration.y = speed;
-      }
-      if (key == 'a' || keyCode == LEFT) {
-        acceleration.x = -speed;
-      }
-      if (key == 'd' || keyCode == RIGHT) {
-        acceleration.x = speed;
-      }
+
+    //Movement controls
+    if (up) {
+      acceleration.y = -speed;
     }
 
+    if (down) {
+      acceleration.y = speed;
+    }
+    if (left) {
+      acceleration.x = -speed;
+    }
+    if (right) {
+      acceleration.x = speed;
+    }
+
+    //Update velocity and position
     velocity.add(acceleration);
+    
+    //Limit maximum speed
     velocity.limit(5);
 
     position.add(velocity);
+
+    //Adding friction (spaceship slows when movement keys are released)
+    velocity.mult(0.90);
 
     //Keep player character (ship) inside screen
     if (position.x < radius) {
@@ -54,6 +61,7 @@ class Player {
       position.y = height - radius;
     }
   }
+  
   //Display spaceship (player model)
   void display() {
     triangle(
