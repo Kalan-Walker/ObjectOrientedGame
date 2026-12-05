@@ -24,7 +24,7 @@ class Asteroid {
     }
 
     //Move asteroids towards the center of the screen (target)
-    PVector target = new PVector(width/2, height/2);
+    target = new PVector(width/2, height/2);
     
     //Starting velocity
     velocity = PVector.sub(target, position);

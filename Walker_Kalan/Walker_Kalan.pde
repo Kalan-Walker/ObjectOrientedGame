@@ -211,7 +211,7 @@ void drawSpaceship(float x, float y) {
   stroke(255);
   strokeWeight(2);
   
-  triangle(x, y-25, x-20, y+20, x+20, y+20);
+  triangle(x, y-65, x-45, y+65, x+45, y+65);
 }
 
 //Draw the Stick figure
@@ -229,11 +229,11 @@ void drawStickFigure(float x, float y) {
   
   //Arms
   line(x, y+20, x-15, y+35);
-  line(x, y+20, x-15, y+35);
+  line(x, y+20, x+15, y+35);
   
   //Legs
   line(x, y+45, x-12, y+65);
-  line(x, y+45, x-12, y+65);
+  line(x, y+45, x+12, y+65);
 }
 
 //Keyboard inputs
@@ -275,7 +275,7 @@ void keyReleased() {
     up = false;
   }
   
-  if (key == 'd' || key == 'D' || keyCode == DOWN) {
+  if (key == 's' || key == 'S' || keyCode == DOWN) {
     down = false;
   }
   

@@ -1,5 +1,6 @@
 //Handles spaceship movement, acceleration, velocity, and displaying the spaceship.
 class Player {
+  
   PVector position;
   PVector velocity;
   PVector acceleration;
