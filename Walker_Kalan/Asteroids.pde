@@ -2,6 +2,8 @@ class Asteroid {
   PVector position;
   PVector velocity;
   PVector acceleration;
+  
+  PVector target;
 
   float radius;
 
