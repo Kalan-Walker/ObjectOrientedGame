@@ -60,7 +60,7 @@ void startScreen() {
   text("ASTEROID ESCAPE\n\n"
     + "Survive the asteroid field!\n\n"
     + " W / A / S / D or ARROW KEYS: MOVE\n"
-    + "SPACE: START GAME\n\n"
+    + "SPACE or PLAYER BUTTON: START GAME\n\n"
     + "SURVIVE FOR 30 SECONDS TO WIN",
     width/2, 330);
 }
@@ -194,12 +194,12 @@ void endScreenText() {
 
   // Text call 2
   if (gameState == GAMEOVER) {
-    text("GAME OVER\n\nPRESS R TO TRY AGAIN",
+    text("GAME OVER\n\nPRESS R or a PLAYER BUTTON TO TRY AGAIN",
       width/2, 250);
   }
   
   else {
-    text("MISSION SUCCESSFUL!\n\nPRESS R TO PLAY AGAIN", 
+    text("MISSION SUCCESSFUL!\n\nPRESS R or a PLAYER BUTTON TO PLAY AGAIN", 
     width/2, 250);
   }
 }
@@ -256,12 +256,12 @@ void keyPressed() {
   }
   
   //Start game condition
-  if (key == ' ' && gameState == START) {
+  if (key == ' ' || key == '1' || key == '2' && gameState == START) {
     startGame();
   }
   
   //Game reset condition
-  if ((key == 'r' || key == 'R') &&
+  if ((key == 'r' || key == 'R' || key == '1' || key == '2') &&
   (gameState == GAMEOVER || gameState == VICTORY)) {
     
     startGame();
